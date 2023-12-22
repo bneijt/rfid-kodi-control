@@ -2,3 +2,6 @@
 rfid-kodi-control.cabal
 *~
 /rfid-kodi.yaml
+/tmp
+/backups
+/dist-newstyle

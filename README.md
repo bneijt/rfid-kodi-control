@@ -54,3 +54,12 @@ At this point you should have a working scanner that sends a command to kodi usi
 Roadmap
 ------
 The application can use a lot of polishing, but I also have other projects to attend to so this will probably sit here till I need changes or somebody creates an issue or sends me a friendly email.
+
+Side notes
+-------
+
+Max volume on boot:
+
+    curl --user username:password --header ‘Content-Type: application/json’ -X POST --data-binary ‘{ “jsonrpc”: “2.0”, “method”:" Player.Open", “params”: { “item”: { “file”: “Music/Artist/music.mp3” }, “playerid”: 0 }, “id”: 1}’ ‘http://192.168.0.123:80/jsonrpc’
+
+curl localhost:8001 http://192.168.15.117/jsonrpc?request={"jsonrpc":"2.0","id":1,"method":"Playlist.Add","params":{"volume":100}}
