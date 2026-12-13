@@ -1,0 +1,55 @@
+# prek configuration — https://prek.j178.dev/configuration/
+#
+# Install the Git hooks once with:
+#   prek install
+#
+# Run every hook against the whole repository with:
+#   prek run --all-files
+
+# Install both hook types, so the slower test suite only runs before pushing.
+default_install_hook_types = ["pre-commit", "pre-push"]
+
+# Generic file hygiene. These hooks are bundled with prek and need no external
+# hook repository or network access.
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "trailing-whitespace" },
+  { id = "end-of-file-fixer" },
+  { id = "mixed-line-ending", args = ["--fix=lf"] },
+  { id = "check-merge-conflict" },
+  { id = "check-case-conflict" },
+  { id = "check-added-large-files", args = ["--maxkb=1024"] },
+  { id = "check-toml" },
+  { id = "check-yaml" },
+  { id = "detect-private-key" },
+]
+
+# Rust checks use the toolchain that is already installed for the project.
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "cargo-fmt"
+name = "cargo fmt"
+entry = "cargo fmt --all -- --check"
+language = "system"
+types = ["rust"]
+pass_filenames = false
+
+[[repos.hooks]]
+id = "cargo-clippy"
+name = "cargo clippy"
+entry = "cargo clippy --all-targets --all-features -- -D warnings"
+language = "system"
+files = '(^|/)(Cargo\.(toml|lock)|rust-toolchain[^/]*|.*\.rs)$'
+pass_filenames = false
+
+[[repos.hooks]]
+id = "cargo-test"
+name = "cargo test"
+entry = "cargo test --all-features"
+language = "system"
+files = '(^|/)(Cargo\.(toml|lock)|rust-toolchain[^/]*|.*\.rs)$'
+pass_filenames = false
+stages = ["pre-push"]

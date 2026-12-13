@@ -1,7 +1,3 @@
-.stack-work/
-rfid-kodi-control.cabal
-*~
+/target/
 /rfid-kodi.yaml
 /tmp
-/backups
-/dist-newstyle

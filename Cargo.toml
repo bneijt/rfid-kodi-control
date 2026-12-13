@@ -1,0 +1,18 @@
+[package]
+name = "rfid-kodi-control"
+version = "0.2.0"
+edition = "2021"
+authors = ["Bram Neijt <bram@neijt.nl>"]
+description = "Grab an RFID reader's keystrokes and start playback in Kodi"
+license = "GPL-3.0-only"
+repository = "https://github.com/bneijt/rfid-kodi-control"
+readme = "README.md"
+
+[dependencies]
+anyhow = "1.0"
+evdev = "0.13"
+rand = "0.10"
+reqwest = { version = "0.13", features = ["blocking", "json"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml_ng = "0.10"

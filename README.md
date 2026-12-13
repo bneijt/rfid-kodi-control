@@ -3,10 +3,12 @@ rfid-kodi-control
 I bought [a cheap RFID scanner](https://www.aliexpress.com/item/4000038621078.html) that presents itself as a USB HID device (keyboard)
 when plugged in.
 
-Then I wrote a small Haskell program that will claim the keyboard (make sure no other applications get the read numbers) and then send a command to [Kodi](https://kodi.tv/) to start playing something
+Then I wrote a small Rust program that will claim the keyboard (make sure no other applications get the read numbers) and then send a command to [Kodi](https://kodi.tv/) to start playing something
 connected with the cards.
 
 Now my son can easily pick which media he wants to play, without giving him access to the whole media library (aka, the remote control).
+
+This is an AI assisted Rust port of the original hand-made Haskell implementation.
 
 Installation
 ====
@@ -15,7 +17,7 @@ Step 1. Use udev to get a normal user direct access
 First we need to be able to access and _grab_ the device as a normal user. _Grabbing_ means that any
 input the device gives goes only to the program we run and not a left open terminal or something like that.
 
-Using `udevd` we change the owner of the input device to the user running this haskell program (do not run this as root, be sensible). For me that user is `bram`.
+Using `udevd` we change the owner of the input device to the user running this program (do not run this as root, be sensible). For me that user is `bram`.
 
 I created a file called `/etc/udev/rules.d/99-reader.rules` and put in:
 
@@ -31,30 +33,40 @@ After creating the file, restart the `udev` daemon to make sure the configuratio
 
 Step 2. Build the application
 ------------
-The application is developed using [stack](https://github.com/commercialhaskell/stack) which is installable in most Linux distributions. After installing this build tool, simply run:
+The application is written in Rust and builds with Cargo. Install a recent stable
+Rust toolchain using [rustup](https://rustup.rs/) (or your distribution's `rust`
+package), then run:
 
-    stack build
+    cargo build --release
 
-to build the program.
+The binary is written to `target/release/rfid-kodi-control`. See also [run.sh](run.sh), which
+builds and runs the program.
 
 Step 3. Configure the application
 ---------
 
-Configuration is done using the `rdif-kodi.yaml`, you can start with `mv rfid-kodi-example.yaml rfid-kodi.yaml` to get a template, see [rfid-kodi-example.yaml](rfid-kodi-example.yaml).
+Configuration is done using the `rfid-kodi.yaml`, you can start with `mv rfid-kodi-example.yaml rfid-kodi.yaml` to get a template, see [rfid-kodi-example.yaml](rfid-kodi-example.yaml).
 Each card number maps to a list of options to play. Every time a card is scanned it will randomly select an element from the list.
 
-If the selected option is a folder (its URL ends with `/`), scanning that same card again
-sends `Player.GoTo` (`"to": "next"`) to whichever player is active, so the folder advances
-instead of restarting from the first item. If nothing is playing (no active player), the
-folder is opened again. Scanning a different card, or a card that plays a file, resets this.
+If a card maps to a single directory (a URL ending in `/`), the first scan starts that directory in Kodi.
+Scanning the same card again while it is the most recent card sends a `Player.GoTo` request with `next` to whichever player is active (audio or video),
+so it skips to the next item in the directory. If playback has stopped, the directory is started again. Scanning another card resets this.
 
 Step 4. Run the application
 ----------
-Run the application by simply using stack to execute the compiled binary (see also [run.sh](run.sh)):
+Run the application with:
 
-    stack exec rfid-kodi-control-exe
+    ./target/release/rfid-kodi-control
 
 At this point you should have a working scanner that sends a command to kodi using the information from the configuration file.
+
+Development
+-----------
+Run the tests, formatter and linter with:
+
+    cargo test
+    cargo fmt
+    cargo clippy
 
 Roadmap
 ------
