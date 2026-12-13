@@ -4,6 +4,9 @@
 module Kodi
   ( playerOpen,
     playerOpenDirectory,
+    playerGoToNext,
+    getActivePlayersRequest,
+    ActivePlayer (..),
   )
 where
 
@@ -82,3 +85,36 @@ playerOpenDirectory dir =
                 }
           }
     }
+
+-- {"jsonrpc":"2.0","method":"Player.GoTo","params":{"playerid":1,"to":"next"},"id":"1"}
+-- The playerid must be the one that is currently active (0=audio, 1=video,
+-- 2=pictures), which is why Main.hs asks Player.GetActivePlayers first.
+playerGoToNext :: Int -> Value
+playerGoToNext pid =
+  object
+    [ "jsonrpc" .= ("2.0" :: Text),
+      "id" .= ("1" :: Text),
+      "method" .= ("Player.GoTo" :: Text),
+      "params"
+        .= object
+          [ "playerid" .= pid,
+            "to" .= ("next" :: Text)
+          ]
+    ]
+
+-- Result of Player.GetActivePlayers, e.g. [{"playerid":1,"type":"video",...}]
+data ActivePlayer = ActivePlayer
+  { playerid :: Int
+  }
+  deriving (Generic, Show, Eq)
+
+instance FromJSON ActivePlayer
+
+-- {"jsonrpc":"2.0","method":"Player.GetActivePlayers","id":"1"}
+getActivePlayersRequest :: Value
+getActivePlayersRequest =
+  object
+    [ "jsonrpc" .= ("2.0" :: Text),
+      "id" .= ("1" :: Text),
+      "method" .= ("Player.GetActivePlayers" :: Text)
+    ]

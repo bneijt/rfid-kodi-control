@@ -43,6 +43,11 @@ Step 3. Configure the application
 Configuration is done using the `rdif-kodi.yaml`, you can start with `mv rfid-kodi-example.yaml rfid-kodi.yaml` to get a template, see [rfid-kodi-example.yaml](rfid-kodi-example.yaml).
 Each card number maps to a list of options to play. Every time a card is scanned it will randomly select an element from the list.
 
+If the selected option is a folder (its URL ends with `/`), scanning that same card again
+sends `Player.GoTo` (`"to": "next"`) to whichever player is active, so the folder advances
+instead of restarting from the first item. If nothing is playing (no active player), the
+folder is opened again. Scanning a different card, or a card that plays a file, resets this.
+
 Step 4. Run the application
 ----------
 Run the application by simply using stack to execute the compiled binary (see also [run.sh](run.sh)):

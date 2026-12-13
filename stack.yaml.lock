@@ -3,25 +3,24 @@
 # For more information, please see the documentation at:
 #   https://docs.haskellstack.org/en/stable/lock_files
 
-snapshots:
-- original:
-    url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/lts/17/5.yaml
-  completed:
-    sha256: 78e8ebabf11406261abbc95b44f240acf71802630b368888f6d758de7fc3a2f7
-    url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/lts/17/5.yaml
-    size: 565266
 packages:
-- original:
-    hackage: evdev-2.1.0@sha256:4789773ca40953bb94afb3e79574c2a6fbb24f1ce2aae3a768cbabbb7e48c51b,1922
-  completed:
+- completed:
+    hackage: evdev-2.3.1.1@sha256:76f0dbb5999f18e7b34614d4406a98f69c04045d358bbad8fad5e553bf026917,1879
     pantry-tree:
-      sha256: 012627620fb5e7a223a861da59e179bea9a6ac244fbda132203d22e56238fa71
+      sha256: 4254b70afe67b378df061272e9c43e2e11ae2cfffb909b8b94b7429bc66e246c
       size: 604
-    hackage: evdev-2.1.0@sha256:4789773ca40953bb94afb3e79574c2a6fbb24f1ce2aae3a768cbabbb7e48c51b,1922
-- original:
-    hackage: filepath-bytestring-1.4.2.1.6@sha256:77e1c914b11da3c8b8df61e43a457339dd86dbc4c0ec86973ba178057bfe4fa2,2493
-  completed:
+  original:
+    hackage: evdev-2.3.1.1
+- completed:
+    hackage: filepath-bytestring-1.4.100.3.2@sha256:2f0ce0ef5ebf94b3a689aa3399b10ff83fd44a345e58fbf9a7640264f208b343,3094
     pantry-tree:
-      sha256: 9e209bea77e690aee4e317c8708f1ccb16dae39bcbbd3927d858d4b6238b5bc0
-      size: 821
-    hackage: filepath-bytestring-1.4.2.1.6@sha256:77e1c914b11da3c8b8df61e43a457339dd86dbc4c0ec86973ba178057bfe4fa2,2493
+      sha256: 2558d34511646b6082c9f4c03635a3ae1603088974eceee9671cbb6650cbfff3
+      size: 883
+  original:
+    hackage: filepath-bytestring-1.4.100.3.2
+snapshots:
+- completed:
+    sha256: 7e724f347d5969cb5e8dde9f9aae30996e3231c29d1dafd45f21f1700d4c4fcb
+    size: 684460
+    url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/lts/23/28.yaml
+  original: lts-23.28
